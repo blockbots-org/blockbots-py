@@ -1,0 +1,66 @@
+[build-system]
+# 77 or newer: that is where the SPDX "license"/"license-files" pair below is
+# understood. An older setuptools building from the sdist would reject it.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockbots"
+version = "1.1.0"
+description = "Server-side bot protection for Python — WSGI, ASGI and Django middleware"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "BlockBots", email = "admin@blockbots.org" }]
+keywords = [
+    "blockbots",
+    "bot",
+    "bot-detection",
+    "bot-protection",
+    "crawler",
+    "scraper",
+    "anti-bot",
+    "wsgi",
+    "asgi",
+    "django",
+    "flask",
+    "fastapi",
+    "middleware",
+    "security",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Flask",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+
+# The only dependency, and it is not optional: every decision here is anchored in the
+# Ed25519 signature of the session token, and the standard library cannot verify one.
+# Without it the library disables itself rather than skipping verification.
+dependencies = ["cryptography>=3.4"]
+
+[project.urls]
+Homepage = "https://blockbots.org"
+Documentation = "https://blockbots.org/docs/python-quickstart"
+Repository = "https://github.com/blockbots-org/blockbots-py"
+Issues = "https://github.com/blockbots-org/blockbots-py/issues"
+
+[tool.setuptools]
+packages = ["blockbots"]
+
+[tool.setuptools.package-data]
+blockbots = ["py.typed"]
